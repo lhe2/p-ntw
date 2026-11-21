@@ -23,6 +23,79 @@ p <- list() # main plots
 ps <- list() # supp plots
 ```
 
+# eff of TB
+
+```{r load TB data, eval= FALSE}
+# load if needed
+source(here("scripts/analysis/load-dev.R"))
+
+dfs_lab <- list(
+  wide = dfs_tidy$wide,
+  long = dfs_tidy$long
+) %>%
+  lapply(., \(df) {
+    df %>%
+      filter(pop == "lab" #& diet == "TB"
+             ) %>%
+      mutate(across(c(starts_with("trt"), "year", "diet"), ~ as.factor(.x)))
+  })
+
+rm(dfs_tidy)
+
+
+# plot fn
+.plotfn <- function(x){
+  x %>%
+    ggplot(aes(x = trt.minT, shape = trt.type,
+               col = diet, lty = diet,
+               group = interaction(diet, trt.type))) +
+    geom_line(show.legend = TRUE) +
+    geom_point(size = 2,
+               #aes(size = n)
+               ) +
+    facet_wrap(~year)
+}
+```
+
+```{r}
+# main responses
+## survival
+dfs_lab$wide %>%
+  CalcSurvProps_def() %>%
+  .plotfn() +
+  aes(y = prop.pup) +
+  geom_errorbar(aes(ymax = prop.pup + se.pup,
+                    ymin = prop.pup - se.pup),
+                width = 0.25, lty = "solid", show.legend = FALSE) +
+  labs(y = "% survival to pupation") 
+
+## mass
+dfs_lab$long %>%
+  filter(!is.na(sex),
+         instar == "pupa") %>%
+  PrepAdultSS() %>%
+  CalcDevSS() %>%
+  .plotfn() +
+  aes(y = avg.mass) +
+  geom_errorbar(aes(ymax = avg.mass + se.mass,
+                    ymin = avg.mass - se.mass),
+                width = 0.25, lty = "solid", show.legend = FALSE) +
+  labs(y = "pupal mass (g)") 
+
+## dev time
+dfs_lab$long %>%
+  CalcDevSS_ad() %>%
+  filter(instar == "pupa") %>%
+  .plotfn() +
+  aes(y = avg.tt) +
+  geom_errorbar(aes(ymax = avg.tt + se.tt,
+                    ymin = avg.tt - se.tt),
+                width = 0.25, lty = "solid", show.legend = FALSE) +
+  labs(y = "time to pupation (days)") 
+
+```
+
+
 # # dev traj 
 
 ## overall
