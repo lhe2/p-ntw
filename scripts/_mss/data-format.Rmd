@@ -1,0 +1,50 @@
+---
+title: "data format"
+date: "2026-12-14"
+---
+
+cleaning data for pub (bc otherwise its a hot mess)
+
+- based off data srcs from `scripts/_mss/load.R`
+
+# load
+```{r}
+library(tidyverse)
+
+here::i_am("scripts/_mss/data-format.Rmd")
+library(here)
+```
+
+
+# dev data
+
+```{r}
+source(here("scripts/analysis/load-dev.R"))
+
+df_dev <- dfs_tidy$wide %>%
+  # dates back into ymd
+  mutate(across(starts_with("jdate"), 
+                ~ as.Date(.x, origin = "1970-01-01"))) %>%
+  rename_with(., ~ sub("jdate", "date", .), starts_with("jdate")) %>%
+  # misc cols
+  select(-c("trt.group", "trt.ctrl", "trt.meanT", "trt.flucT",
+            starts_with("tt."), 
+            "if.def", "is.ctrl", "fate.dev"))
+
+write.csv(df_dev, file = here("data/clean/mss_dev.csv"), row.names = FALSE)
+```
+
+
+# tents data
+
+```{r}
+source(here::here("scripts/tidy/R/tents.R"))
+
+df_tents <- dfs_tidy$tents %>%
+    mutate(across(starts_with("jdate"), 
+                ~ as.Date(.x, origin = "1970-01-01"))) %>%
+  rename_with(., ~ sub("jdate", "date", .), starts_with("jdate"))
+
+write.csv(df_tents, file = here("data/clean/mss_tents.csv"), row.names = FALSE)
+```
+
