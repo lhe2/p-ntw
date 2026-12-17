@@ -107,7 +107,8 @@ dfs_filtered <- list(
            jdate.long = jdate.surv) %>%
     select(-c(starts_with(c("h.", "if.")), ends_with("2nd"), 
               #"instar.enter",  
-              "jdate.collected", "jdate.enter", 
+              #"jdate.collected", 
+              "jdate.enter", 
               "jdate.stuck", "jdate.15", "jdate.died",
               #"parent.tent", "src",
               "trt.stage", "grp.trt")),

@@ -167,7 +167,8 @@ note: revisiting fertile eggs
                                             mate.type == "virgin" ~ 0,
                                           TRUE ~ as.numeric(eggs.collected)),
                eggs.coll = eggs.collected + eggs.exclude) %>%
-        select(-ends_with(c(".removed", ".diff"))) %>%
+        select(-ends_with(c(#".removed", 
+                            ".diff"))) %>%
         rename(eggs.fert = eggs.collected,
                eggs.unfert = eggs.exclude)
     }) %>%
@@ -454,7 +455,10 @@ dfs_stdised = list(
                     "f.added", "f.active", "f.removed", "f.died"), ~ replace_na(.x, 0)),
            #f.removed = f.removed + f.died,
            eggs.unfert = eggs.collected) %>%
-    select(-c("f.curr", "f.died", "f.removed",
+    mutate(f.removed = case_when(is.na(f.removed) ~ f.died,
+                                 TRUE ~ f.removed)) %>%
+    select(-c("f.curr", "f.died", 
+              #"f.removed",
               "pop", "sex", "trt")) %>%
     
     # skip .GenerateCageDailyEvents

@@ -40,7 +40,8 @@ dfs_tidy <- list(
            trt %in% c(260, 419, 426, 433),
            !(year == 2023 & src == "F1")
     ) %>%
-    select(-c(instar.enter, parent.tent))
+    select(-c(instar.enter, parent.tent, jdate.collected
+              ))
 )
 
 dfs_tidy <- list_modify(

@@ -193,7 +193,7 @@ write_csv(df_raw, file = paste0(here("data/raw/2024/"), "dev_", today, ".csv"))
 # useful columns only
 export <- df_cleaned %>%
   #filter(is.na(species)) %>%
-  select(-"jdate.collected") %>%
+  #select(-"jdate.collected") %>%
   select(c("species", "cohort", "pop", "diet", "trt", "id", # identifying info
            "instar.enter", starts_with(c("jdate", "mass")), 
            "sex",

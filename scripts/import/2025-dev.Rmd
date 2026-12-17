@@ -17,7 +17,7 @@ here::i_am("scripts/import/2025-dev.Rmd")
 library(here)
 ```
 
-LAST RUN: 2025-12-14
+LAST RUN: 2026-12-16
 
 # larval data 
 ## - import
@@ -85,7 +85,8 @@ data <- data %>%
 export <- data %>%
   select(-c("location", "time.enter",
             starts_with(c("h.", "stuck", "notes.last")),
-            "jdate.collected", "jdate.outby", "jdate.15",
+            #"jdate.collected", 
+            "jdate.outby", "jdate.15",
             "if.fridge"))
 ```
 
