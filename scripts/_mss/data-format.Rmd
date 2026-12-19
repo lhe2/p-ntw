@@ -22,16 +22,23 @@ library(here)
 # dev data
 
 ```{r}
-source(here("scripts/analysis/load-dev.R")) # bring back collection date first
+source(here("scripts/analysis/load-dev.R")) 
+  # before sourcing, bring back collection date first
 
 df_dev <- dfs_tidy$wide %>%
   # dates back into ymd
   mutate(across(starts_with("jdate"), 
                 ~ as.Date(.x, origin = "1970-01-01"))) %>%
   rename_with(., ~ sub("jdate", "date", .), starts_with("jdate")) %>%
-  rename(enc = cage) %>%
-  mutate(src = case_when(src == "sp" ~ src)) %>% #View()
-  # misc cols
+  rename(enc = cage,
+         date.enc = date.tent) %>%
+  # other values
+  mutate(src = case_when(src == "sp" ~ src),
+         across(starts_with(c("is.", "if.")), 
+                ~ case_when(.x == 0 ~ "N",
+                            .x == 1 ~ "Y",
+                            .x == 2 ~ "L"))) %>% #View()
+  # drop cols
   select(-c("trt.group", "trt.ctrl", "trt.meanT", "trt.flucT",
             starts_with("tt."), 
             "if.def", "is.ctrl", "fate.dev"))
@@ -46,9 +53,11 @@ write.csv(df_dev, file = here("data/clean/mss_dev.csv"), row.names = FALSE)
 source(here::here("scripts/tidy/R/tents.R"))
 
 df_tents <- dfs_tidy$tents %>%
+  # dates back to ymd
     mutate(across(starts_with("jdate"), 
                 ~ as.Date(.x, origin = "1970-01-01"))) %>%
   rename_with(., ~ sub("jdate", "date", .), starts_with("jdate")) %>%
+  # mating stuff / drop cols
   select(-mate.pop) %>% # effectively the same as trt.pop
   rename(enc = cage,
          mate.pop = trt.pop # rename bc still makes more sense this way
