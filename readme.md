@@ -1,11 +1,21 @@
 # ntw readme
 
-expts/dates/etc are listed with the oldest first.
+## repo overview
 
-## field seasons and expts
+formerly a [huge monorepo](https://github.com/lhe2/ntw-monorepo), this is the repo for analyses of all ntw-related expts (or expts using this set of temperatures/expt setup)
+
+other links:
+
+-   final publication repo for the [main ntw expts](https://github.com/lhe2/ms-night-warming/)
+
+------------------------------------------------------------------------
+
+## field seasons and expts overview
+
+expts/dates/etc are listed with the oldest first (and for sections below).
 
 | field season | expt | notes |
-|----|----|----|
+|------------------------|------------------------|------------------------|
 | 2023 spring | temps | 2x2 |
 | 2023 spring | acc | damage accumulation |
 | 2023 spring - fall | NTs (same as ntw) | dev and tents initial |
@@ -15,7 +25,7 @@ expts/dates/etc are listed with the oldest first.
 
 further details about year-specific workflows and expts are listed below (might be somewhat inaccurate).
 
-## expt details contents
+## expt details/file contents
 
 ### 2023-v0
 
